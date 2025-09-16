@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class area extends Model
+class Area extends Model
 {
-    use HasFactory;
+  
+
+    // Un área puede tener muchos cursos
+    public function courses()
+    {
+        return $this->hasMany(Course::class);
+    }
 }

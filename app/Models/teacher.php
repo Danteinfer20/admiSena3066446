@@ -2,10 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class teacher extends Model
+class Teacher extends Model
 {
-    use HasFactory;
+ 
+
+    // Un profesor puede enseñar muchos cursos
+    public function courses()
+    {
+        return $this->hasMany(Course::class);
+    }
+
+    // Relación many-to-many a través de course_teacher
+    public function coursesAssigned()
+    {
+        return $this->belongsToMany(Course::class);
+    }
 }

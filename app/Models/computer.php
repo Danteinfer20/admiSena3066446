@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class computer extends Model
+class Computer extends Model
 {
-    use HasFactory;
+ 
+
+    // Un computador pertenece a un solo aprendiz (1:1)
+    public function apprentice()
+    {
+        return $this->hasOne(Apprentice::class);
+    }
 }
